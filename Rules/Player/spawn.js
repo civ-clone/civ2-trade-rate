@@ -5,22 +5,14 @@ const ClientRegistry_1 = require("@civ-clone/core-client/ClientRegistry");
 const PlayerTradeRatesRegistry_1 = require("@civ-clone/core-trade-rate/PlayerTradeRatesRegistry");
 const TraitRegistry_1 = require("@civ-clone/core-civilization/TraitRegistry");
 const TradeRates_1 = require("../../TradeRates");
-const Civilized_1 = require("@civ-clone/base-leader-trait-militarism/Militarism/Civilized");
+const LeaderScale_1 = require("@civ-clone/core-civilization/LeaderScale");
 const Effect_1 = require("@civ-clone/core-rule/Effect");
-const Militaristic_1 = require("@civ-clone/base-leader-trait-militarism/Militarism/Militaristic");
 const Spawn_1 = require("@civ-clone/core-player/Rules/Spawn");
 const isHuman_1 = require("@civ-clone/base-difficulty/lib/isHuman");
-const leaderTraits_1 = require("@civ-clone/base-leader-personality/lib/leaderTraits");
+const playerPlace_1 = require("@civ-clone/base-leader-personality/lib/playerPlace");
 // A leader's "civilize" score: 1 for a Civilized leader, -1 for a Militaristic one and 0 for the rest (RULES.TXT
 //  @LEADERS, the attitude columns, as civ2-civilization declares them).
-const civilizeOf = (player, traitRegistry) => {
-    const traits = (0, leaderTraits_1.default)(traitRegistry, player);
-    return traits.some((trait) => trait instanceof Civilized_1.default)
-        ? 1
-        : traits.some((trait) => trait instanceof Militaristic_1.default)
-            ? -1
-            : 0;
-};
+const civilizeOf = (player, traitRegistry) => 0 - (0, playerPlace_1.roundedPlayerPlace)(traitRegistry, player, LeaderScale_1.MilitarismScale);
 exports.civilizeOf = civilizeOf;
 const getRules = (playerTradeRatesRegistry = PlayerTradeRatesRegistry_1.instance, clientRegistry = ClientRegistry_1.instance, traitRegistry = TraitRegistry_1.instance) => [
     // Once the civilization has its leader and its units, the rates it starts with. A computer player's research is its

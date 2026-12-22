@@ -11,29 +11,19 @@ import {
   instance as traitRegistryInstance,
 } from '@civ-clone/core-civilization/TraitRegistry';
 import { Luxuries, Research, Tax } from '../../TradeRates';
-import Civilized from '@civ-clone/base-leader-trait-militarism/Militarism/Civilized';
+import { MilitarismScale } from '@civ-clone/core-civilization/LeaderScale';
 import Effect from '@civ-clone/core-rule/Effect';
-import Militaristic from '@civ-clone/base-leader-trait-militarism/Militarism/Militaristic';
 import Player from '@civ-clone/core-player/Player';
 import Spawn from '@civ-clone/core-player/Rules/Spawn';
-import Trait from '@civ-clone/core-civilization/Trait';
 import isHuman from '@civ-clone/base-difficulty/lib/isHuman';
-import leaderTraits from '@civ-clone/base-leader-personality/lib/leaderTraits';
+import { roundedPlayerPlace } from '@civ-clone/base-leader-personality/lib/playerPlace';
 
 // A leader's "civilize" score: 1 for a Civilized leader, -1 for a Militaristic one and 0 for the rest (RULES.TXT
 //  @LEADERS, the attitude columns, as civ2-civilization declares them).
 export const civilizeOf = (
   player: Player,
   traitRegistry: TraitRegistry
-): number => {
-  const traits = leaderTraits(traitRegistry, player);
-
-  return traits.some((trait: Trait): boolean => trait instanceof Civilized)
-    ? 1
-    : traits.some((trait: Trait): boolean => trait instanceof Militaristic)
-    ? -1
-    : 0;
-};
+): number => 0 - roundedPlayerPlace(traitRegistry, player, MilitarismScale);
 
 export const getRules = (
   playerTradeRatesRegistry: PlayerTradeRatesRegistry = playerTradeRatesRegistryInstance,
